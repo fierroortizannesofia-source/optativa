@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmithStrong - IMC Plus</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div id="loginForm" class="glass">
+      <h2>🔐 Iniciar sesión</h2>
+      <input type="email" id="loginEmail" placeholder="Correo electrónico" required />
+      <input type="password" id="loginPassword" placeholder="Contraseña" required />
+      <button onclick="iniciarSesion()">Entrar</button>
+      <p style="text-align:center; margin-top:10px;">
+        <a href="#" onclick="mostrarRegistro()">Registrarse</a> |
+        <a href="#" onclick="mostrarRecuperar()">¿Olvidaste tu contraseña?</a>
+      </p>
+      <p id="loginError" style="color:#ff0; text-align:center; display:none;">❌ Correo o contraseña incorrectos</p>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="registroForm" class="glass hidden">
+      <h2>📝 Registrarse</h2>
+      <input type="text" id="regNombre" placeholder="Nombre completo" required />
+      <input type="email" id="regEmail" placeholder="Correo electrónico" required />
+      <input type="password" id="regPassword" placeholder="Contraseña" required />
+      <button onclick="registrarUsuario()">Crear cuenta</button>
+      <p style="text-align:center; margin-top:10px;">
+        <a href="#" onclick="mostrarLogin()">← Volver al login</a>
+      </p>
+      <p id="regError" style="color:#ff0; text-align:center; display:none;">❌ Completa todos los campos correctamente</p>
+    </div>
+
+    <!-- RESTABLECER CONTRASEÑA -->
+    <div id="recuperarForm" class="glass hidden">
+      <h2>🔑 Restablecer contraseña</h2>
+      <input type="email" id="recEmail" placeholder="Correo registrado" required />
+      <button onclick="enviarCorreoRestablecimiento()">Enviar restablecimiento</button>
+      <p style="text-align:center; margin-top:10px;">
+        <a href="#" onclick="mostrarLogin()">← Volver al login</a>
+      </p>
+      <p id="recError" style="color:#ff0; text-align:center; display:none;">❌ Correo no válido</p>
+    </div>
+
+    <!-- APP PRINCIPAL -->
+    <div id="app" class="hidden">
+      <h1>✨ SmithStrong - IMC Plus 💚</h1>
+      <p class="subtitle">Bienvenido, <span id="userName"></span></p>
+
+      <!-- MENÚ DE PERFIL -->
+      <div class="glass" style="margin-bottom: 20px;">
+        <h3>👤 Mi perfil</h3>
+        <button onclick="mostrarEditarPerfil()" class="btn-secondary">✏️ Editar perfil</button>
+        <button onclick="eliminarCuenta()" class="btn-danger">🗑️ Eliminar mi cuenta</button>
+      </div>
+
+      <!-- FORMULARIO DE EDICIÓN (oculto por defecto) -->
+      <div id="editarPerfilForm" class="glass hidden">
+        <h3>✏️ Editar mi perfil</h3>
+        <label>Nombre completo</label>
+        <input type="text" id="editNombre" />
+        <label>Correo electrónico</label>
+        <input type="email" id="editEmail" />
+        <label>Nueva contraseña</label>
+        <input type="password" id="editPassword" placeholder="Deja vacío si no quieres cambiarla" />
+        <button onclick="guardarCambiosPerfil()" class="btn-primary">💾 Guardar cambios</button>
+        <button onclick="cancelarEdicionPerfil()" class="btn-secondary">❌ Cancelar</button>
+      </div>
+
+      <form id="imcForm" class="glass">
+        <label>👤 Nombre completo</label>
+        <input type="text" id="nombre" placeholder="Ej: Ana García" required />
+
+        <label>🎂 Edad</label>
+        <input type="number" id="edad" placeholder="Ej: 25" required />
+
+        <label>⚧ Género</label>
+        <select id="genero" required>
+          <option value="">Selecciona</option>
+          <option value="femenino">Femenino</option>
+          <option value="masculino">Masculino</option>
+        </select>
+
+        <label>⚖️ Peso (kg)</label>
+        <input type="number" id="peso" placeholder="Ej: 65.5" step="0.1" required />
+
+        <label>📏 Altura (cm)</label>
+        <input type="number" id="altura" placeholder="Ej: 170" step="0.1" required />
+
+        <button type="submit" class="btn-primary">🔍 Calcular IMC</button>
+      </form>
+
+      <div id="resultado" class="glass hidden fade-in">
+        <h2>📊 Tu resultado</h2>
+        <p id="imcTexto" class="result-title"></p>
+        <p id="categoriaTexto" class="result-category"></p>
+        <p id="riesgoTexto" class="result-risk"></p>
+        <p id="sugerenciasTexto" class="result-sug"></p>
+        <div class="buttons">
+          <button onclick="volverACalcular()" class="btn-secondary">↻ Volver a calcular</button>
+          <button onclick="descargarPDF()" class="btn-pdf">📄 Descargar PDF</button>
+        </div>
+      </div>
+
+      <div class="glass" id="historial">
+        <h3>📜 Mi historial</h3>
+        <ul id="listaHistorial"></ul>
+      </div>
+
+      <button onclick="cerrarSesion()" class="btn-danger">🚪 Cerrar sesión</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
